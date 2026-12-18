@@ -57,7 +57,6 @@ fn cov2d_axes(
     camera: Camera,
     std_dev: f32,
 ) -> vec4<f32> {
-    // Not named `cov2d`, see `vert_main` in `render.wesl`.
     let cov = cov2d(gaussian, model_transform, camera);
     let mid = 0.5 * (cov.x + cov.z);
     let radius = length(vec2<f32>(0.5 * (cov.x - cov.z), cov.y));
@@ -117,7 +116,7 @@ fn view_color(gaussian: Gaussian, dir: vec3<f32>, sh_deg: u32, no_sh0: bool) -> 
             let yz = y * z;
             let xz = x * z;
 
-            result += 
+            result +=
                 sh_c2[0] * xy * gaussian_unpack_sh(gaussian, 3u) +
                 sh_c2[1] * yz * gaussian_unpack_sh(gaussian, 4u) +
                 sh_c2[2] * (2.0 * zz - xx - yy) * gaussian_unpack_sh(gaussian, 5u) +
@@ -125,7 +124,7 @@ fn view_color(gaussian: Gaussian, dir: vec3<f32>, sh_deg: u32, no_sh0: bool) -> 
                 sh_c2[4] * (xx - yy) * gaussian_unpack_sh(gaussian, 7u);
 
             if sh_deg >= 3u {
-                result += 
+                result +=
                     sh_c3[0] * y * (3.0 * xx - yy) * gaussian_unpack_sh(gaussian, 8u) +
                     sh_c3[1] * xy * z * gaussian_unpack_sh(gaussian, 9u) +
                     sh_c3[2] * y * (4.0 * zz - xx - yy) * gaussian_unpack_sh(gaussian, 10u) +

@@ -4,18 +4,18 @@ Please also check out the [`wgpu-3dgs-editor` changelog](https://github.com/LioQ
 
 ## [Unreleased]
 
-This version introduced a lot of breaking changes to `wgpu-3dgs-core`, you can also read the changelog for it to see what has changed.
+This version introduced a lot of breaking changes to [`wgpu-3dgs-core`](https://github.com/LioQing/wgpu-3dgs-core/blob/master/CHANGELOG.md), you can also read the changelog for it to see what has changed.
 
 ### Added
 
 - 🔧 Add `DepthSorter` and `DepthSorterWithoutBindGroups` traits, with implementations for `RadixSorter`, to allow custom depth sorting in `Viewer` and `MultiModelViewer`. [#30](https://github.com/LioQing/wgpu-3dgs-viewer/pull/30)
-- 🔦 Add `LampshadeSorter` for `Viewer` and `MultiModelViewer`, enabled by the `lampshade-sort` feature, using [Lampshade](https://crates.io/crates/lampshade) for accelerated sorting on eligible native NVIDIA/Vulkan devices with a fallback to `RadixSorter` on unsupported devices. [#31](https://github.com/LioQing/wgpu-3dgs-viewer/pull/31)
+- 🔦 Add `LampshadeSorter` for `Viewer` and `MultiModelViewer`, enabled by the `lampshade-sort` feature, using [Lampshade](https://crates.io/crates/lampshade) for accelerated sorting on eligible native NVIDIA/Vulkan devices with a fallback to `RadixSorter` on unsupported devices. [#31](https://github.com/LioQing/wgpu-3dgs-viewer/pull/31) (Thanks to [Sam Sui](https://github.com/SamJSui))
 
 ### Changed
 
 - 🧩 Migrate `DefaultGaussianPod`, examples, tests, and documentation to the updated core and editor APIs, including `PackedGaussian` layouts, floating-point colors, and runtime-degree iteration. [#32](https://github.com/LioQing/wgpu-3dgs-viewer/pull/32)
 - 🚚 Add the draw indirect args buffer to `DepthSorterWithoutBindGroups::create_bind_groups` so sorters can consume the GPU-written `instance_count`. [#31](https://github.com/LioQing/wgpu-3dgs-viewer/pull/31)
-- 🐛 Fix a black frame in WebKit app webviews on iOS and macOS, and in Safari for some shader link orders, by avoiding two WebKit WGSL bugs in the preprocess, render, and utility shaders. [#35](https://github.com/LioQing/wgpu-3dgs-viewer/pull/35)
+- 🐛 Fix a black frame in WebKit app webviews on iOS and macOS, and in Safari for some shader link orders, by avoiding two WebKit WGSL bugs in the preprocess, render, and utility shaders. [#35](https://github.com/LioQing/wgpu-3dgs-viewer/pull/35) (Thanks to [Luca Cappelletti](https://github.com/LucaCappelletti94))
 
 ### Breaking Changes
 

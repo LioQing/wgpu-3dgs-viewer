@@ -86,7 +86,6 @@ fn vert_main(
     let view_pos = camera.view * world_pos;
     let proj_pos = camera.proj * view_pos;
 
-    // Locals are not named after the function they call, which WebKit fails to resolve.
     let gaussian_color = color(gaussian, world_pos.xyz);
     let display_mode = gaussian_transform_display_mode(gaussian_transform.flags);
 
@@ -100,10 +99,10 @@ fn vert_main(
         out.quad_offset = offset;
         out.color = gaussian_color;
         out.display_mode = display_mode;
-        
+
         return out;
     }
-    
+
     let std_dev = gaussian_transform_max_std_dev(gaussian_transform.flags);
     let axes = cov2d_axes(gaussian, model_transform, camera, std_dev * gaussian_transform.size);
     if all(axes == vec4<f32>(0.0)) {
