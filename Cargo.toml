@@ -2,6 +2,8 @@
 name = "wgpu-3dgs-viewer"
 version = "0.9.0"
 edition = "2024"
+# Keep the Lampshade examples out of builds until Lampshade supports wgpu 31.
+autoexamples = false
 authors = ["Lio Qing"]
 license = "MIT OR Apache-2.0"
 description = "A 3D Gaussian splatting viewing library written in Rust using wgpu."
