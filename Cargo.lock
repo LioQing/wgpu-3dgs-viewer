@@ -2842,7 +2842,7 @@ dependencies = [
 [[package]]
 name = "wgpu-3dgs-core"
 version = "0.9.0"
-source = "git+https://github.com/LioQing/wgpu-3dgs-core#cd22ec364c7ccf5b178a51ef0aeb0d6007f1827d"
+source = "git+https://github.com/LioQing/wgpu-3dgs-core#1742d2621e82797effc3df943e40887588fffeee"
 dependencies = [
  "async-trait",
  "bytemuck",
