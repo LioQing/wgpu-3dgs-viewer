@@ -286,16 +286,16 @@ impl<G: GaussianPod> Renderer<G, ()> {
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("Renderer Shader"),
             source: wgpu::ShaderSource::Wgsl(
-                wesl::compile_sourcemap(
+                wesl::compile(
                     &"wgpu_3dgs_viewer::render"
                         .parse()
                         .expect("render module path"),
-                    &wesl_utils::resolver(),
-                    &wesl::NoMangler,
                     &wesl::CompileOptions {
+                        mangler: wesl::ManglerKind::None,
                         features: G::wesl_features(),
                         ..Default::default()
                     },
+                    &wesl_utils::resolver(),
                 )?
                 .to_string()
                 .into(),

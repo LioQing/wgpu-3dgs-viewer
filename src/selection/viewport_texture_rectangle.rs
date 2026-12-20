@@ -181,13 +181,15 @@ impl ViewportTextureRectangleRenderer<()> {
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("Viewport Texture Rectangle Renderer Shader"),
             source: wgpu::ShaderSource::Wgsl(
-                wesl::compile_sourcemap(
+                wesl::compile(
                     &"wgpu_3dgs_viewer::selection::viewport_texture_rectangle"
                         .parse()
                         .expect("selection::viewport_texture_rectangle module path"),
+                    &wesl::CompileOptions {
+                        mangler: wesl::ManglerKind::None,
+                        ..Default::default()
+                    },
                     &wesl_utils::resolver(),
-                    &wesl::NoMangler,
-                    &wesl::CompileOptions::default(),
                 )?
                 .to_string()
                 .into(),

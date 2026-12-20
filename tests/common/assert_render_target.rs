@@ -4,7 +4,7 @@ use wgpu_3dgs_core::BufferWrapper;
 
 use crate::{common::TestContext, inline_wesl_pkg};
 
-pub const ASSERT_RENDER_TARGET_PACKAGE: wesl::CodegenPkg = inline_wesl_pkg!(
+pub const ASSERT_RENDER_TARGET_PACKAGE: wesl::package::StaticPackage = inline_wesl_pkg!(
     mod assert_render_target { // Sums up the color components (ceiled to u32) in each local workgroup
         @group(0) @binding(0)
         var texture: texture_2d<f32>;
@@ -71,17 +71,19 @@ pub fn assert_render_target(
         .create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("Assert Render Target Shader"),
             source: wgpu::ShaderSource::Wgsl(
-                wesl::compile_sourcemap(
+                wesl::compile(
                     &"assert_render_target"
                         .parse()
                         .expect("assert_render_target module path"),
+                    &wesl::CompileOptions {
+                        mangler: wesl::ManglerKind::None,
+                        ..Default::default()
+                    },
                     &{
-                        let mut resolver = wesl::PkgResolver::new();
+                        let mut resolver = wesl::resolver::PackageResolver::new();
                         resolver.add_package(&ASSERT_RENDER_TARGET_PACKAGE);
                         resolver
                     },
-                    &wesl::NoMangler,
-                    &wesl::CompileOptions::default(),
                 )
                 .expect("compiled assert render target shader")
                 .to_string()

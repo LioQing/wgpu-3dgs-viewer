@@ -2,23 +2,25 @@
 
 Please also check out the [`wgpu-3dgs-editor` changelog](https://github.com/LioQing/wgpu-3dgs-editor/blob/master/CHANGELOG.md) and the [`wgpu-3dgs-core` changelog](https://github.com/LioQing/wgpu-3dgs-core/blob/master/CHANGELOG.md).
 
-## [Unreleased]
+## [0.9.0](https://crates.io/crates/wgpu-3dgs-viewer/0.9.0) - 2026-12-20
 
-This version introduced a lot of breaking changes to [`wgpu-3dgs-core`](https://github.com/LioQing/wgpu-3dgs-core/blob/master/CHANGELOG.md), you can also read the changelog for it to see what has changed.
+See the [core 0.9.0 changelog](https://github.com/LioQing/wgpu-3dgs-core/blob/master/CHANGELOG.md#090---2026-12-20) and [editor 0.9.0 changelog](https://github.com/LioQing/wgpu-3dgs-editor/blob/master/CHANGELOG.md#090---2026-12-20) for breaking changes in the re-exported APIs.
 
 ### Added
 
 - 🔧 Add `DepthSorter` and `DepthSorterWithoutBindGroups` traits, with implementations for `RadixSorter`, to allow custom depth sorting in `Viewer` and `MultiModelViewer`. [#30](https://github.com/LioQing/wgpu-3dgs-viewer/pull/30)
-- 🔦 Add `LampshadeSorter` for `Viewer` and `MultiModelViewer`, enabled by the `lampshade-sort` feature, using [Lampshade](https://crates.io/crates/lampshade) for accelerated sorting on eligible native NVIDIA/Vulkan devices with a fallback to `RadixSorter` on unsupported devices. [#31](https://github.com/LioQing/wgpu-3dgs-viewer/pull/31) (Thanks to [Sam Sui](https://github.com/SamJSui))
 
 ### Changed
 
+- ⚡ Upgrade `wgpu-3dgs-core` and `wgpu-3dgs-editor` to 0.9, `wgpu` to 31, `glam` to 0.34, and `wesl` to 0.6.
+- 🔓 Mark camera and utility shader exports `public` so custom WESL packages can import them.
 - 🧩 Migrate `DefaultGaussianPod`, examples, tests, and documentation to the updated core and editor APIs, including `PackedGaussian` layouts, floating-point colors, and runtime-degree iteration. [#32](https://github.com/LioQing/wgpu-3dgs-viewer/pull/32)
 - 🚚 Add the draw indirect args buffer to `DepthSorterWithoutBindGroups::create_bind_groups` so sorters can consume the GPU-written `instance_count`. [#31](https://github.com/LioQing/wgpu-3dgs-viewer/pull/31)
 - 🐛 Fix a black frame in WebKit app webviews on iOS and macOS, and in Safari for some shader link orders, by avoiding two WebKit WGSL bugs in the preprocess, render, and utility shaders. [#35](https://github.com/LioQing/wgpu-3dgs-viewer/pull/35) (Thanks to [Luca Cappelletti](https://github.com/LucaCappelletti94))
 
 ### Breaking Changes
 
+- `shader::PACKAGE` and the shader `MODULE` constants now use `wesl::package::StaticPackage` and `StaticPackageModule`. Use `wesl::resolver::PackageResolver` to resolve shader packages.
 - Require the source SH storage degree to match the viewer's Gaussian POD layout. Viewer creation returns `ViewerCreateError::ShDegreeMismatch` on a mismatch. `MultiModelViewerGaussianBuffers::new` and `new_with`, and `MultiModelViewer::insert_model` and `insert_model_with`, now return `Result` with `core::ShDegreeMismatchError` instead of silently converting coefficients. [#32](https://github.com/LioQing/wgpu-3dgs-viewer/pull/32)
 - Rename `RadixSortIndirectArgsBuffer` to `DepthSortIndirectArgsBuffer`, `radix_sort_indirect_args_buffer` fields to `depth_sort_indirect_args_buffer`, and `radix_sorter` fields to `depth_sorter`. [#30](https://github.com/LioQing/wgpu-3dgs-viewer/pull/30)
 - Add a depth sorter generic parameter before the model key type in `MultiModelViewer`, and change `MultiModelViewer::new_with_options` to take `MultiModelViewerCreateOptions` instead of `ViewerCreateOptions`. [#30](https://github.com/LioQing/wgpu-3dgs-viewer/pull/30)

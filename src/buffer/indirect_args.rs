@@ -27,9 +27,8 @@ impl IndirectArgsBuffer {
 }
 
 impl BufferWrapper for IndirectArgsBuffer {
-    const DEFAULT_USAGES: wgpu::BufferUsages = wgpu::BufferUsages::from_bits_retain(
-        wgpu::BufferUsages::STORAGE.bits() | wgpu::BufferUsages::INDIRECT.bits(),
-    );
+    const DEFAULT_USAGES: wgpu::BufferUsages =
+        wgpu::BufferUsages::STORAGE.union(wgpu::BufferUsages::INDIRECT);
 
     fn buffer(&self) -> &wgpu::Buffer {
         &self.0
@@ -72,9 +71,8 @@ impl DepthSortIndirectArgsBuffer {
 }
 
 impl BufferWrapper for DepthSortIndirectArgsBuffer {
-    const DEFAULT_USAGES: wgpu::BufferUsages = wgpu::BufferUsages::from_bits_retain(
-        wgpu::BufferUsages::STORAGE.bits() | wgpu::BufferUsages::INDIRECT.bits(),
-    );
+    const DEFAULT_USAGES: wgpu::BufferUsages =
+        wgpu::BufferUsages::STORAGE.union(wgpu::BufferUsages::INDIRECT);
 
     fn buffer(&self) -> &wgpu::Buffer {
         &self.0
