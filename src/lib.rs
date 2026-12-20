@@ -4,8 +4,6 @@ mod buffer;
 mod camera;
 mod depth_sorter;
 mod error;
-#[cfg(all(feature = "lampshade-sort", not(target_arch = "wasm32")))]
-mod lampshade_sorter;
 mod preprocessor;
 mod renderer;
 pub mod shader;
@@ -31,8 +29,6 @@ pub use buffer::*;
 pub use camera::*;
 pub use depth_sorter::*;
 pub use error::*;
-#[cfg(all(feature = "lampshade-sort", not(target_arch = "wasm32")))]
-pub use lampshade_sorter::*;
 pub use preprocessor::*;
 pub use renderer::*;
 
@@ -95,6 +91,10 @@ impl<G: GaussianPod> Viewer<G, DefaultDepthSorter> {
     /// Create a new viewer.
     ///
     /// The source SH storage degree must match [`GaussianPod::ShDegree`].
+    #[allow(
+        clippy::result_large_err,
+        reason = "Keep the public ViewerCreateError variants unboxed"
+    )]
     pub fn new(
         device: &wgpu::Device,
         texture_format: wgpu::TextureFormat,
@@ -113,6 +113,10 @@ impl<G: GaussianPod, S: DepthSorter> Viewer<G, S> {
     /// Create a new viewer with extra [`ViewerCreateOptions`].
     ///
     /// The source SH storage degree must match [`GaussianPod::ShDegree`].
+    #[allow(
+        clippy::result_large_err,
+        reason = "Keep the public ViewerCreateError variants unboxed"
+    )]
     pub fn new_with_options(
         device: &wgpu::Device,
         texture_format: wgpu::TextureFormat,

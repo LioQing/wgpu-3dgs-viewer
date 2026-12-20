@@ -7,9 +7,9 @@ macro_rules! inline_wesl_pkg {
 
         mod $module_name:ident { $($body:tt)+ }
     ) => {
-        wesl::CodegenPkg {
+        wesl::package::StaticPackage {
             crate_name: stringify!($crate_name),
-            root: &wesl::CodegenModule {
+            root: &wesl::package::StaticPackageModule {
                 name: stringify!($module_name),
                 source: {
                     stringify!($($body)+)

@@ -25,6 +25,7 @@ impl ViewportTexture {
             sample_count: 1,
             dimension: wgpu::TextureDimension::D2,
             view_formats: &[],
+            texture_binding_view_dimension: None,
             format: wgpu::TextureFormat::R8Unorm,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::TEXTURE_BINDING,
         });

@@ -1,13 +1,13 @@
 [package]
 name = "wgpu-3dgs-viewer"
-version = "0.8.0"
+version = "0.9.0"
 edition = "2024"
 authors = ["Lio Qing"]
 license = "MIT OR Apache-2.0"
 description = "A 3D Gaussian splatting viewing library written in Rust using wgpu."
 readme = "README.md"
 include = [
-    "README.md",
+    "/README.md",
     "LICENSE-MIT",
     "LICENSE-APACHE",
     "CHANGELOG.md",
@@ -16,7 +16,6 @@ include = [
     "src/**/*",
 ]
 repository = "https://github.com/LioQing/wgpu-3dgs-viewer"
-homepage = "https://github.com/LioQing/wgpu-3dgs-viewer"
 keywords = ["gaussian-splatting", "wgpu", "graphics", "ply", "spz"]
 categories = ["graphics", "rendering", "wasm"]
 
@@ -41,18 +40,6 @@ name = "simple"
 path = "examples/simple.rs"
 doc-scrape-examples = true
 
-[[example]]
-name = "simple-with-lampshade"
-path = "examples/simple_with_lampshade.rs"
-required-features = ["lampshade-sort"]
-doc-scrape-examples = true
-
-[[example]]
-name = "multi-model-with-lampshade"
-path = "examples/multi_model_with_lampshade.rs"
-required-features = ["multi-model", "lampshade-sort"]
-doc-scrape-examples = true
-
 [package.metadata.docs.rs]
 all-features = true
 cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
@@ -62,11 +49,10 @@ multi-model = []
 selection = ["editor"]
 viewer-selection = ["selection"]
 editor = ["dep:wgpu-3dgs-editor"]
-lampshade-sort = ["dep:lampshade"]
 
 [dependencies]
-wgpu-3dgs-core = { version = "0.8" }
-wgpu-3dgs-editor = { version = "0.8", optional = true }
+wgpu-3dgs-core = { version = "0.9" }
+wgpu-3dgs-editor = { version = "0.9", optional = true }
 
 bytemuck = { version = "1.25", features = [
     "derive",
@@ -74,17 +60,14 @@ bytemuck = { version = "1.25", features = [
     "min_const_generics",
 ] }
 bitflags = { version = "2.13", features = ["bytemuck"] }
-glam = { version = "0.33", features = ["bytemuck"] }
+glam = { version = "0.34", features = ["bytemuck"] }
 half = { version = "2.7", features = ["bytemuck"] }
 log = "0.4"
 oneshot = "0.2"
 paste = "1.0"
 thiserror = "2.0"
-wgpu = "30.0"
-wesl = "0.4"
-
-[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-lampshade = { version = "0.13", optional = true }
+wgpu = "31.0"
+wesl = "0.6"
 
 [dev-dependencies]
 clap = { version = "4.6", features = ["derive"] }

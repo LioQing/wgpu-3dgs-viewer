@@ -15,14 +15,14 @@ import wgpu_3dgs_core::{
 };
 
 // Determine if a Gaussian should be culled.
-fn cull(ndc_pos: vec3<f32>) -> bool {
+public fn cull(ndc_pos: vec3<f32>) -> bool {
     return !(all(ndc_pos >= vec3<f32>(-1.0, -1.0, 0.0)) && all(ndc_pos <= vec3<f32>(1.0)));
 }
 
 // Project a 3D covariance matrix into a 2D covariance matrix.
 //
 // The returned 2D covariance matrix is represented as (cov.xx, cov.xy, cov.yy).
-fn cov2d(gaussian: Gaussian, model_transform: ModelTransform, camera: Camera) -> vec3<f32> {
+public fn cov2d(gaussian: Gaussian, model_transform: ModelTransform, camera: Camera) -> vec3<f32> {
     let cov3d = gaussian_unpack_cov3d(gaussian);
     let sr = model_scale_rot_mat(model_transform);
 
@@ -51,7 +51,7 @@ fn cov2d(gaussian: Gaussian, model_transform: ModelTransform, camera: Camera) ->
 //
 // The first two components is the major axis, last two components is the minor axis.
 // If the returned vector is (0, 0, 0, 0), it means the Gaussian is not visible.
-fn cov2d_axes(
+public fn cov2d_axes(
     gaussian: Gaussian,
     model_transform: ModelTransform,
     camera: Camera,
@@ -79,7 +79,7 @@ fn cov2d_axes(
 }
 
 // Calculate the color of a Gaussian based on its SH coefficients and view direction.
-fn view_color(gaussian: Gaussian, dir: vec3<f32>, sh_deg: u32, no_sh0: bool) -> vec4<f32> {
+public fn view_color(gaussian: Gaussian, dir: vec3<f32>, sh_deg: u32, no_sh0: bool) -> vec4<f32> {
     const sh_c1 = 0.4886025;
     const sh_c2 = array<f32, 5>(1.0925484, -1.0925484, 0.3153916, -1.0925484, 0.5462742);
     const sh_c3 = array<f32, 7>(

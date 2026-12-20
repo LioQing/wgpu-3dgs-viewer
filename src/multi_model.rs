@@ -323,6 +323,10 @@ impl<G: GaussianPod, K: Hash + std::cmp::Eq>
     MultiModelViewer<G, DefaultDepthSorterWithoutBindGroups, K>
 {
     /// Create a new viewer.
+    #[allow(
+        clippy::result_large_err,
+        reason = "Keep the public ViewerCreateError variants unboxed"
+    )]
     pub fn new(
         device: &wgpu::Device,
         texture_format: wgpu::TextureFormat,
@@ -343,6 +347,10 @@ impl<G: GaussianPod, S: DepthSorterWithoutBindGroups, K: Hash + std::cmp::Eq>
     /// Note that only [`ViewerCreateOptions::gaussians_buffer_usage`] is used when inserting models
     /// with [`MultiModelViewer::insert_model`]. You can also override the usage using
     /// [`MultiModelViewer::insert_model_with`].
+    #[allow(
+        clippy::result_large_err,
+        reason = "Keep the public ViewerCreateError variants unboxed"
+    )]
     pub fn new_with_options(
         device: &wgpu::Device,
         texture_format: wgpu::TextureFormat,

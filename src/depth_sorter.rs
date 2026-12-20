@@ -28,7 +28,7 @@ pub trait DepthSorterWithoutBindGroups: std::fmt::Debug {
     ///
     /// `gaussians_depth` and `indirect_indices` are the keys and values to sort, while
     /// `indirect_args` holds the draw `instance_count` written by the preprocessor, which some
-    /// sorters (e.g. [`LampshadeSorter`](crate::LampshadeSorter)) use as the sort count.
+    /// sorters use as the sort count.
     fn create_bind_groups(
         &self,
         device: &wgpu::Device,

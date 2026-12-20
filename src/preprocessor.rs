@@ -373,7 +373,7 @@ impl<G: GaussianPod> Preprocessor<G, ()> {
     /// To create a bind group with layout matched to this preprocessor, use the
     /// [`Preprocessor::create_bind_group`] method.
     pub fn new_without_bind_group(device: &wgpu::Device) -> Result<Self, PreprocessorCreateError> {
-        let main_shader: wesl::ModulePath = Preprocessor::<G>::MAIN_SHADER
+        let main_shader: wesl::syntax::ModulePath = Preprocessor::<G>::MAIN_SHADER
             .parse()
             .expect("preprocess module path");
 

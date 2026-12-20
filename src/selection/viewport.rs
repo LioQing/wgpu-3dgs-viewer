@@ -39,7 +39,7 @@ pub const VIEWPORT_BIND_GROUP_LAYOUT_DESCRIPTOR: wgpu::BindGroupLayoutDescriptor
 /// - Bind group 0 is [`SelectionBundle::GAUSSIANS_BIND_GROUP_LAYOUT_DESCRIPTOR`].
 /// - Bind group 1 is [`VIEWPORT_BIND_GROUP_LAYOUT_DESCRIPTOR`].
 pub fn create_viewport_bundle<G: GaussianPod>(device: &wgpu::Device) -> ComputeBundle<()> {
-    let mut resolver = wesl::PkgResolver::new();
+    let mut resolver = wesl::resolver::PackageResolver::new();
     resolver.add_package(&core::shader::PACKAGE);
     resolver.add_package(&shader::PACKAGE);
 

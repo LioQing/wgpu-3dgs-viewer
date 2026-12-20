@@ -1,20 +1,20 @@
-//! Shader modules for the [`wesl::CodegenPkg`] `wgpu-3dgs-viewer`.
+//! Shader modules for the [`StaticPackage`] `wgpu-3dgs-viewer`.
 //!
 //! See the documentation of each module for details.
 
-use wesl::{CodegenModule, CodegenPkg};
+use wesl::package::{StaticPackage, StaticPackageModule};
 
 use crate::core;
 
-/// The `wgpu-3dgs-viewer` [`wesl::CodegenPkg`].
-pub const PACKAGE: CodegenPkg = CodegenPkg {
+/// The `wgpu-3dgs-viewer` [`StaticPackage`].
+pub const PACKAGE: StaticPackage = StaticPackage {
     crate_name: "wgpu-3dgs-viewer",
     root: &MODULE,
     dependencies: &[&core::shader::PACKAGE],
 };
 
 /// The root module of the `wgpu-3dgs-viewer` package.
-pub const MODULE: CodegenModule = CodegenModule {
+pub const MODULE: StaticPackageModule = StaticPackageModule {
     name: "wgpu_3dgs_viewer",
     source: "",
     submodules: &[
@@ -28,10 +28,10 @@ pub const MODULE: CodegenModule = CodegenModule {
 };
 
 pub mod camera {
-    use super::CodegenModule;
+    use super::StaticPackageModule;
 
     #[doc = concat!("```wgsl\n", include_str!("shader/camera.wesl"), "\n```")]
-    pub const MODULE: CodegenModule = CodegenModule {
+    pub const MODULE: StaticPackageModule = StaticPackageModule {
         name: "camera",
         source: include_str!("shader/camera.wesl"),
         submodules: &[],
@@ -39,10 +39,10 @@ pub mod camera {
 }
 
 pub mod preprocess {
-    use super::CodegenModule;
+    use super::StaticPackageModule;
 
     #[doc = concat!("```wgsl\n", include_str!("shader/preprocess.wesl"), "\n```")]
-    pub const MODULE: CodegenModule = CodegenModule {
+    pub const MODULE: StaticPackageModule = StaticPackageModule {
         name: "preprocess",
         source: include_str!("shader/preprocess.wesl"),
         submodules: &[],
@@ -50,10 +50,10 @@ pub mod preprocess {
 }
 
 pub mod render {
-    use super::CodegenModule;
+    use super::StaticPackageModule;
 
     #[doc = concat!("```wgsl\n", include_str!("shader/render.wesl"), "\n```")]
-    pub const MODULE: CodegenModule = CodegenModule {
+    pub const MODULE: StaticPackageModule = StaticPackageModule {
         name: "render",
         source: include_str!("shader/render.wesl"),
         submodules: &[],
@@ -61,10 +61,10 @@ pub mod render {
 }
 
 pub mod utils {
-    use super::CodegenModule;
+    use super::StaticPackageModule;
 
     #[doc = concat!("```wgsl\n", include_str!("shader/utils.wesl"), "\n```")]
-    pub const MODULE: CodegenModule = CodegenModule {
+    pub const MODULE: StaticPackageModule = StaticPackageModule {
         name: "utils",
         source: include_str!("shader/utils.wesl"),
         submodules: &[],
@@ -73,10 +73,10 @@ pub mod utils {
 
 #[cfg(feature = "selection")]
 pub mod selection {
-    use super::CodegenModule;
+    use super::StaticPackageModule;
 
     /// The root module of the viewport selection shaders.
-    pub const MODULE: CodegenModule = CodegenModule {
+    pub const MODULE: StaticPackageModule = StaticPackageModule {
         name: "selection",
         source: "",
         submodules: &[
@@ -87,10 +87,10 @@ pub mod selection {
     };
 
     pub mod viewport {
-        use super::CodegenModule;
+        use super::StaticPackageModule;
 
         #[doc = concat!("```wgsl\n", include_str!("shader/selection/viewport.wesl"), "\n```")]
-        pub const MODULE: CodegenModule = CodegenModule {
+        pub const MODULE: StaticPackageModule = StaticPackageModule {
             name: "viewport",
             source: include_str!("shader/selection/viewport.wesl"),
             submodules: &[],
@@ -98,10 +98,10 @@ pub mod selection {
     }
 
     pub mod viewport_texture_rectangle {
-        use super::CodegenModule;
+        use super::StaticPackageModule;
 
         #[doc = concat!("```wgsl\n", include_str!("shader/selection/viewport_texture_rectangle.wesl"), "\n```")]
-        pub const MODULE: CodegenModule = CodegenModule {
+        pub const MODULE: StaticPackageModule = StaticPackageModule {
             name: "viewport_texture_rectangle",
             source: include_str!("shader/selection/viewport_texture_rectangle.wesl"),
             submodules: &[],
@@ -109,10 +109,10 @@ pub mod selection {
     }
 
     pub mod viewport_texture_brush {
-        use super::CodegenModule;
+        use super::StaticPackageModule;
 
         #[doc = concat!("```wgsl\n", include_str!("shader/selection/viewport_texture_brush.wesl"), "\n```")]
-        pub const MODULE: CodegenModule = CodegenModule {
+        pub const MODULE: StaticPackageModule = StaticPackageModule {
             name: "viewport_texture_brush",
             source: include_str!("shader/selection/viewport_texture_brush.wesl"),
             submodules: &[],
